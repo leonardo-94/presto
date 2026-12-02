@@ -1,0 +1,277 @@
+:root {
+  --primario: #ff6b35;
+  --primario-scuro: #e85a26;
+  --scuro: #1d2333;
+  --chiaro: #f6f7fb;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: var(--chiaro);
+  color: var(--scuro);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+
+.navbar {
+  background-color: var(--scuro);
+}
+
+.navbar-brand {
+  font-weight: 700;
+  font-size: 1.6rem;
+  color: white !important;
+}
+
+.navbar-brand span {
+  color: var(--primario);
+}
+
+.navbar .nav-link {
+  color: #d0d4e0 !important;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+  color: var(--primario) !important;
+}
+
+.btn-presto {
+  background-color: var(--primario);
+  color: white;
+  border: none;
+}
+
+.btn-presto:hover {
+  background-color: var(--primario-scuro);
+  color: white;
+}
+
+.form-cerca-nav {
+  max-width: 380px;
+  width: 100%;
+}
+
+.hero {
+  background: linear-gradient(rgba(29, 35, 51, 0.75), rgba(29, 35, 51, 0.75)), url("https://picsum.photos/seed/prestohero/1600/700");
+  background-size: cover;
+  background-position: center;
+  color: white;
+  padding: 120px 0;
+}
+
+.hero h1 {
+  font-weight: 700;
+  font-size: 3.2rem;
+}
+
+.hero h1 span {
+  color: var(--primario);
+}
+
+.hero .form-control {
+  padding: 14px 18px;
+}
+
+.titolo-sezione {
+  font-weight: 700;
+  position: relative;
+  padding-bottom: 10px;
+  margin-bottom: 30px;
+}
+
+.titolo-sezione::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 60px;
+  height: 4px;
+  background-color: var(--primario);
+  border-radius: 2px;
+}
+
+.card-categoria {
+  background-color: white;
+  border-radius: 14px;
+  padding: 25px 10px;
+  text-align: center;
+  text-decoration: none;
+  color: var(--scuro);
+  display: block;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+  transition: 0.3s;
+}
+
+.card-categoria i {
+  font-size: 2rem;
+  color: var(--primario);
+}
+
+.card-categoria p {
+  margin: 10px 0 0;
+  font-weight: 600;
+}
+
+.card-categoria:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  color: var(--primario);
+}
+
+.card-annuncio {
+  border: none;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+  transition: 0.3s;
+}
+
+.card-annuncio:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+.contenitore-img {
+  position: relative;
+}
+
+.card-annuncio img {
+  height: 200px;
+  object-fit: cover;
+}
+
+.badge-condizione {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+}
+
+.categoria-card {
+  color: var(--primario);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.card-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.prezzo {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--scuro);
+}
+
+.numeri {
+  background-color: var(--scuro);
+  color: white;
+  padding: 60px 0;
+}
+
+.numeri h2 {
+  color: var(--primario);
+  font-weight: 700;
+  font-size: 2.5rem;
+}
+
+.box-filtri {
+  background-color: white;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.box-filtri h6 {
+  font-weight: 600;
+  margin-top: 18px;
+  margin-bottom: 10px;
+}
+
+.form-check-input:checked {
+  background-color: var(--primario);
+  border-color: var(--primario);
+}
+
+.form-range::-webkit-slider-thumb {
+  background-color: var(--primario);
+}
+
+.form-range::-moz-range-thumb {
+  background-color: var(--primario);
+}
+
+.nessun-risultato {
+  text-align: center;
+  padding: 60px 20px;
+  color: #888;
+}
+
+.nessun-risultato i {
+  font-size: 3rem;
+}
+
+.img-dettaglio {
+  width: 100%;
+  border-radius: 14px;
+  object-fit: cover;
+  max-height: 450px;
+}
+
+.box-dettaglio {
+  background-color: white;
+  border-radius: 14px;
+  padding: 25px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+footer {
+  background-color: var(--scuro);
+  color: #b8bdcc;
+}
+
+footer a {
+  color: #b8bdcc;
+  text-decoration: none;
+}
+
+footer a:hover {
+  color: var(--primario);
+}
+
+@media (max-width: 991px) {
+  .form-cerca-nav {
+    max-width: 100%;
+    margin: 10px 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding: 70px 0;
+  }
+
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+
+  .numeri h2 {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .hero h1 {
+    font-size: 1.8rem;
+  }
+
+  .card-annuncio img {
+    height: 220px;
+  }
+}
