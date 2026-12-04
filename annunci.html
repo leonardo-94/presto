@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Annunci - Presto Leonardo Voglino</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Presto <span>Leonardo Voglino</span></a>
+      <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="annunci.html">Annunci</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Categorie</a>
+            <ul class="dropdown-menu" id="menuCategorie"></ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="#contatti">Contatti</a></li>
+        </ul>
+        <form class="d-flex form-cerca-nav" id="formNav">
+          <input class="form-control me-2" type="search" id="cercaNav" placeholder="Cosa stai cercando?">
+          <button class="btn btn-presto" type="submit"><i class="bi bi-search"></i></button>
+        </form>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container my-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+      <div>
+        <h1 class="h3 fw-bold mb-0">Tutti gli annunci</h1>
+        <p class="text-muted mb-0" id="numeroRisultati"></p>
+      </div>
+      <div class="d-flex gap-2">
+        <button class="btn btn-outline-dark d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#filtri">
+          <i class="bi bi-funnel"></i> Filtri
+        </button>
+        <select class="form-select" id="ordina">
+          <option value="recenti">Più recenti</option>
+          <option value="prezzoCrescente">Prezzo crescente</option>
+          <option value="prezzoDecrescente">Prezzo decrescente</option>
+          <option value="az">Nome A-Z</option>
+          <option value="za">Nome Z-A</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-3">
+        <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="filtri">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title">Filtri</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#filtri"></button>
+          </div>
+          <div class="offcanvas-body d-block">
+            <div class="box-filtri w-100">
+              <h6 class="mt-0">Cerca</h6>
+              <input type="search" class="form-control" id="cerca" placeholder="Nome, marca o modello">
+
+              <h6>Categoria</h6>
+              <div id="filtroCategorie"></div>
+
+              <h6>Marca</h6>
+              <select class="form-select" id="filtroMarca">
+                <option value="">Tutte le marche</option>
+              </select>
+
+              <h6>Modello</h6>
+              <select class="form-select" id="filtroModello">
+                <option value="">Tutti i modelli</option>
+              </select>
+
+              <h6>Prezzo</h6>
+              <div class="row g-2">
+                <div class="col-6">
+                  <input type="number" class="form-control" id="prezzoMin" placeholder="Min €" min="0">
+                </div>
+                <div class="col-6">
+                  <input type="number" class="form-control" id="prezzoMax" placeholder="Max €" min="0">
+                </div>
+              </div>
+              <input type="range" class="form-range mt-3" id="rangePrezzo" min="0" step="50">
+              <p class="small text-muted mb-0">Fino a <span id="valoreRange"></span></p>
+
+              <h6>Condizione</h6>
+              <div class="form-check">
+                <input class="form-check-input filtro-condizione" type="checkbox" value="Nuovo" id="nuovo">
+                <label class="form-check-label" for="nuovo">Nuovo</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input filtro-condizione" type="checkbox" value="Usato" id="usato">
+                <label class="form-check-label" for="usato">Usato</label>
+              </div>
+
+              <h6>Città</h6>
+              <select class="form-select" id="filtroCitta">
+                <option value="">Tutta Italia</option>
+              </select>
+
+              <button class="btn btn-outline-secondary w-100 mt-4" id="resetFiltri">
+                <i class="bi bi-arrow-counterclockwise"></i> Azzera filtri
+              </button>
+              <button class="btn btn-presto w-100 mt-2 d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#filtri">
+                Mostra risultati
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-9">
+        <div class="row g-4" id="listaAnnunci"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="pt-5 pb-3" id="contatti">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-12 col-md-4">
+          <h4 class="text-white">Presto <span style="color: var(--primario)">Leonardo Voglino</span></h4>
+          <p>Il sito di annunci per comprare e vendere in modo semplice e veloce.</p>
+        </div>
+        <div class="col-6 col-md-4">
+          <h6 class="text-white">Link utili</h6>
+          <ul class="list-unstyled">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="annunci.html">Annunci</a></li>
+            <li><a href="#">Lavora con noi</a></li>
+            <li><a href="#">Privacy</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-4">
+          <h6 class="text-white">Contatti</h6>
+          <ul class="list-unstyled">
+            <li><i class="bi bi-envelope"></i> info@prestoleonardovoglino.it</li>
+            <li><i class="bi bi-telephone"></i> 06 1234567</li>
+            <li class="mt-2 fs-5">
+              <a href="#"><i class="bi bi-facebook"></i></a>
+              <a href="#" class="ms-2"><i class="bi bi-instagram"></i></a>
+              <a href="#" class="ms-2"><i class="bi bi-twitter-x"></i></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <hr>
+      <p class="text-center small mb-0">© 2026 Presto Leonardo Voglino - Tutti i diritti riservati</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/annunci.js"></script>
+  <script src="js/filtri.js"></script>
+</body>
+</html>
